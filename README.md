@@ -8,8 +8,8 @@ Everything here is sample data, not real Instaffo data.
 | :------------------------------------------ | :------------------------------------------------------------------------------------------------------------------ |
 | `README.md`                                 | This file: question schema, answer format, screening rules                                                          |
 | `profile.json`                              | What Instaffo already knows about the candidate                                                                     |
-| `jobs/short.json`, `jobs/long.json`         | The two job configs you build for                                                                                   |
-| `jobs/bad.json`                             | A messy config, as recruiters sometimes write them. Don't build it. Document how you'd handle it in `DECISIONS.md`. |
+| `jobs/short.json`, `jobs/long.json`         | Two clean job configs                                                                                               |
+| `jobs/bad.json`                             | A messy config, as recruiters sometimes write them. Build for it too and document your decisions in `DECISIONS.md`. |
 | `DESIGN.md`, `FOUNDATIONS.md`, `tokens.css` | Our design foundations: voice and tone, tokens. Start with `DESIGN.md`.                                             |
 | `data/`                                     | Sample analytics and feedback from a similar flow                                                                   |
 
@@ -90,7 +90,7 @@ The rule value is the threshold for the numeric rules and `true` for `must_be_tr
 
 ## Validation
 
-Job configs are written by recruiters and are not always clean. `jobs/bad.json` breaks these rules on purpose. You don't need to build for it: in `DECISIONS.md`, write which problems you see and how you'd solve them.
+Job configs are written by recruiters and are not always clean. `jobs/bad.json` breaks these rules on purpose. Build for it like the other two jobs: the flow must load it without crashing or showing raw errors. In `DECISIONS.md`, write which problems you see and what your flow does with each.
 
 - Question IDs must be unique. On duplicates, only the first question counts.
 - A screening rule on a type it is not allowed on is ignored.
